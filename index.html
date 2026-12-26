@@ -968,6 +968,53 @@
   .review-empty p{margin:0 auto;color:var(--muted);max-width:38em}
   @media (prefers-reduced-motion: reduce){.star-btn{transition:none}.star-btn:active{transform:none}}
 
+  /* Internet speed test */
+  .speed-wrap{max-width:880px;margin-inline:auto}
+  .speed-card{background:linear-gradient(160deg,rgba(7,40,92,.62),rgba(3,19,44,.94));
+    border:1px solid rgba(0,207,255,.34);border-radius:16px;padding:30px 26px;text-align:center;
+    box-shadow:inset 0 0 24px rgba(0,120,255,.07),0 18px 40px rgba(0,0,0,.42)}
+  .speed-gauge{--p:0;position:relative;width:min(280px,74vw);aspect-ratio:1;margin:4px auto 6px;
+    border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(from 210deg,var(--yellow) calc(var(--p)*1%),rgba(0,207,255,.13) 0);
+    box-shadow:0 0 34px rgba(0,180,255,.22)}
+  .speed-gauge::before{content:"";position:absolute;inset:14px;border-radius:50%;
+    background:radial-gradient(circle at 50% 38%,#0A2450,#03142F 78%);
+    border:1px solid rgba(0,207,255,.35)}
+  .speed-gauge-in{position:relative;z-index:1;padding:0 18px}
+  .speed-phase{font-family:"Cairo",sans-serif;font-weight:800;color:var(--muted);font-size:.95rem;min-height:1.6em}
+  .speed-num{font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(3rem,12vw,4.2rem);
+    line-height:1.1;color:var(--yellow);direction:ltr;text-shadow:0 0 24px rgba(0,207,255,.55);
+    font-variant-numeric:tabular-nums}
+  .speed-unit{font-family:"Cairo",sans-serif;font-weight:800;color:#DCEBFA;direction:ltr}
+  .speed-status{min-height:1.8em;color:var(--muted);font-weight:700;margin:10px 0 4px}
+  .speed-bar{height:8px;border-radius:99px;background:rgba(0,207,255,.14);overflow:hidden;margin:10px auto 20px;max-width:520px}
+  .speed-bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#00A8E8,#2AD9FF);transition:width .25s ease}
+  .speed-start{min-width:min(320px,100%);justify-content:center;font-size:1.12rem}
+  .speed-start:disabled{opacity:.55;cursor:wait;transform:none}
+  .speed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  @media(max-width:640px){.speed-grid{grid-template-columns:1fr}}
+  .speed-metric{background:linear-gradient(160deg,rgba(7,40,92,.62),rgba(3,19,44,.94));
+    border:1px solid rgba(0,207,255,.34);border-radius:16px;padding:20px;text-align:center;
+    box-shadow:inset 0 0 24px rgba(0,120,255,.07),0 18px 40px rgba(0,0,0,.42);
+    transition:border-color .2s ease,box-shadow .2s ease}
+  .speed-metric.active{border-color:rgba(0,207,255,.9);box-shadow:0 0 26px rgba(0,180,255,.35)}
+  .speed-metric .ic{width:48px;height:48px;margin:0 auto 10px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#0A2A5C,#041631);color:var(--yellow);
+    border:1.5px solid rgba(0,207,255,.75);box-shadow:0 0 16px rgba(0,207,255,.35),inset 0 0 12px rgba(0,207,255,.2)}
+  .speed-metric h3{margin:0;font-size:1.05rem;font-weight:800;color:#fff}
+  .speed-metric .val{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.9rem;line-height:1.35;
+    color:var(--yellow);direction:ltr;font-variant-numeric:tabular-nums}
+  .speed-metric .val small{font-size:.95rem;color:var(--muted)}
+  .speed-metric p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+  .speed-verdict{margin-top:20px;text-align:center}
+  .speed-verdict[hidden]{display:none}
+  .speed-verdict h3{margin:0 0 6px;font-size:1.25rem;font-weight:900;color:var(--yellow)}
+  .speed-verdict p{margin:0 auto;color:var(--muted);max-width:42em}
+  .speed-note{color:var(--muted);font-size:.92rem;text-align:center;margin:20px auto 0;max-width:46em}
+  .speed-fallback{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:16px}
+  @media (prefers-reduced-motion: reduce){.speed-bar i,.speed-metric{transition:none}}
+
   /* Two-tier desktop header: brand + language on top, page links below,
      so all 12 pages and the language toggle stay reachable */
   @media(min-width:821px){
@@ -1003,6 +1050,7 @@
       <a href="#laws">القوانين</a>
       <a href="#ecalc">حاسبات كهرباء</a>
       <a href="#reviews">آراء العملاء</a>
+      <a href="#speed">سرعة الإنترنت</a>
       <a href="#contact">تواصل</a>
     </nav>
     <div class="lang-toggle" role="group" aria-label="اللغة / Language">
@@ -1141,6 +1189,12 @@
           <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg></span>
           <h3 data-en="Customer Reviews">آراء العملاء</h3>
           <p data-en="Worked with me before? Rate the job and send your review on WhatsApp — it may be published here.">اشتغلت معايا قبل كده؟ قيّم الشغل وابعت رأيك واتساب، وممكن يتنشر هنا.</p>
+          <span class="go">افتح الصفحة <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="page-card" href="#speed">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a9 9 0 1 1 14 0"/><path d="m12 14 4.5-4.5"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+          <h3 data-en="Internet Speed Test">اختبار سرعة الإنترنت</h3>
+          <p data-en="Measure your ping, download, and upload speed right here in the browser — useful before installing IP cameras or checking a network.">قيس البينج وسرعة التنزيل والرفع من هنا على طول — مفيد قبل تركيب كاميرات IP أو فحص أي شبكة.</p>
           <span class="go">افتح الصفحة <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
         </a>
       </div>
@@ -2382,6 +2436,67 @@
     </div>
   </section>
 
+  <!-- ===== Internet speed test ===== -->
+  <section id="speed" class="page" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag" data-en="Internet Speed Test">اختبار سرعة الإنترنت</span>
+        <h2 data-en="How fast is your connection right now?">سرعة النت عندك كام دلوقتي؟</h2>
+        <p data-en="One tap measures ping, download, and upload from your browser. Handy before installing IP cameras, checking remote viewing, or finding out whether a slow network is the line or the cabling.">ضغطة واحدة بتقيس البينج وسرعة التنزيل والرفع من المتصفح على طول. مفيدة قبل تركيب كاميرات IP، أو تجربة المشاهدة عن بُعد، أو معرفة النت البطيء سببه الخط ولا الكابلنج.</p>
+      </div>
+
+      <div class="speed-wrap">
+        <div class="speed-card">
+          <div class="speed-gauge" id="speedGauge" aria-hidden="true">
+            <div class="speed-gauge-in">
+              <div class="speed-phase" id="speedPhase"></div>
+              <div class="speed-num" id="speedNum">—</div>
+              <div class="speed-unit" id="speedUnit">Mbps</div>
+            </div>
+          </div>
+          <p class="speed-status" id="speedStatus" role="status" aria-live="polite"></p>
+          <div class="speed-bar" aria-hidden="true"><i id="speedBar"></i></div>
+          <button type="button" class="btn btn-amber speed-start" id="speedStart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19a9 9 0 1 1 14 0"/><path d="m12 14 4.5-4.5"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/></svg>
+            <span id="speedStartLabel"></span>
+          </button>
+        </div>
+
+        <div class="speed-grid">
+          <div class="speed-metric" id="metricPing">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-7 4 14 2.5-7H22"/></svg></span>
+            <h3 data-en="Ping">البينج</h3>
+            <div class="val"><span id="valPing">—</span> <small>ms</small></div>
+            <p data-en="Response time — lower is better">زمن الاستجابة — كل ما قلّ كان أحسن</p>
+          </div>
+          <div class="speed-metric" id="metricDown">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 21h16"/></svg></span>
+            <h3 data-en="Download">التنزيل</h3>
+            <div class="val"><span id="valDown">—</span> <small>Mbps</small></div>
+            <p data-en="Watching, browsing, receiving">مشاهدة وتصفح واستقبال</p>
+          </div>
+          <div class="speed-metric" id="metricUp">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m6.5 8 5.5-5.5L17.5 8"/><path d="M4 21h16"/></svg></span>
+            <h3 data-en="Upload">الرفع</h3>
+            <div class="val"><span id="valUp">—</span> <small>Mbps</small></div>
+            <p data-en="CCTV remote viewing, sending files">مشاهدة الكاميرات عن بُعد وإرسال الملفات</p>
+          </div>
+        </div>
+
+        <div class="tool-card speed-verdict" id="speedVerdict" hidden>
+          <h3 id="speedVerdictTitle"></h3>
+          <p id="speedVerdictText"></p>
+        </div>
+
+        <p class="speed-note" data-en="This is an estimate measured in your browser against a nearby Cloudflare server — the real speed varies with Wi-Fi signal, time of day, and other devices on the network. The test may use up to about 70 MB of data, so prefer Wi-Fi over mobile data. For a second opinion, try one of these:">دي نتيجة تقديرية بتتقاس من المتصفح على سيرفر قريب من Cloudflare — السرعة الحقيقية بتتغير حسب إشارة الواي فاي ووقت اليوم والأجهزة التانية على الشبكة. الاختبار ممكن يستهلك لحد حوالي 70 ميجا بيانات، فالأفضل تعمله على واي فاي مش بيانات موبايل. ولو عاوز رأي تاني، جرّب واحد من دول:</p>
+        <div class="speed-fallback">
+          <a class="btn btn-ghost" href="https://fast.com" target="_blank" rel="noopener">fast.com</a>
+          <a class="btn btn-ghost" href="https://www.speedtest.net" target="_blank" rel="noopener">speedtest.net</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -2509,7 +2624,7 @@
   // ===== Multi-page routing: each section is its own page (#home, #about, …).
   // Hash URLs keep working when shared, and the browser back button moves
   // between pages. Unknown/empty hash = home page.
-  var PAGES = ['home','about','services','series','certificates','request','calculator','faq','laws','ecalc','reviews','contact'];
+  var PAGES = ['home','about','services','series','certificates','request','calculator','faq','laws','ecalc','reviews','speed','contact'];
   var PAGE_TITLES = {
     home:         {ar:'إبراهيم حفظي — كهرباء LV وسلاسل تعليمية', en:'Ibrahim Hefzi — LV Electrical & Learning Series'},
     about:        {ar:'عني — إبراهيم حفظي', en:'About — Ibrahim Hefzi'},
@@ -2522,6 +2637,7 @@
     laws:         {ar:'قوانين الكهرباء — إبراهيم حفظي', en:'Electrical Laws — Ibrahim Hefzi'},
     ecalc:        {ar:'حاسبات الكهرباء — إبراهيم حفظي', en:'Electrical Calculators — Ibrahim Hefzi'},
     reviews:      {ar:'آراء العملاء — إبراهيم حفظي', en:'Customer Reviews — Ibrahim Hefzi'},
+    speed:        {ar:'اختبار سرعة الإنترنت — إبراهيم حفظي', en:'Internet Speed Test — Ibrahim Hefzi'},
     contact:      {ar:'تواصل معايا — إبراهيم حفظي', en:'Contact — Ibrahim Hefzi'}
   };
   var currentPage = 'home';
@@ -3217,6 +3333,274 @@
   document.getElementById('rvForm').addEventListener('submit', function(e){ e.preventDefault(); });
   updateReview();
 
+  // ===== Internet speed test =====
+  // Measured in the browser against Cloudflare's public speed endpoints
+  // (CORS-open): __down for ping/download, __up for upload. Byte caps keep
+  // data use bounded (~50 MB down + ~20 MB up worst case).
+  var speedState = {phase:'idle', ping:null, down:null, up:null, live:null};
+  var speedEls = {
+    gauge: document.getElementById('speedGauge'),
+    phase: document.getElementById('speedPhase'),
+    num: document.getElementById('speedNum'),
+    unit: document.getElementById('speedUnit'),
+    status: document.getElementById('speedStatus'),
+    bar: document.getElementById('speedBar'),
+    start: document.getElementById('speedStart'),
+    startLabel: document.getElementById('speedStartLabel'),
+    valPing: document.getElementById('valPing'),
+    valDown: document.getElementById('valDown'),
+    valUp: document.getElementById('valUp'),
+    metricPing: document.getElementById('metricPing'),
+    metricDown: document.getElementById('metricDown'),
+    metricUp: document.getElementById('metricUp'),
+    verdict: document.getElementById('speedVerdict'),
+    verdictTitle: document.getElementById('speedVerdictTitle'),
+    verdictText: document.getElementById('speedVerdictText')
+  };
+  function sT(ar, en){ return LANG === 'en' ? en : ar; }
+  function fmtSpeed(v){
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    if (v >= 100) return String(Math.round(v));
+    if (v >= 10) return v.toFixed(1);
+    return v.toFixed(2).replace(/0$/, '');
+  }
+  function gaugePct(mbps){
+    if (!mbps || mbps <= 0) return 0;
+    return Math.min(100, Math.log(1 + mbps) / Math.log(501) * 100);
+  }
+  function speedVerdictText(){
+    var d = speedState.down, u = speedState.up, p = speedState.ping;
+    var title, body;
+    if (d < 5) {
+      title = sT('سرعة ضعيفة', 'Slow connection');
+      body = sT('السرعة دي تكفي تصفح ورسائل، لكن الفيديو هيقطع والمشاهدة عن بُعد للكاميرات هتبقى صعبة. جرّب تقرّب من الراوتر أو توصّل بكابل، ولو لسه ضعيفة كلم شركة النت.',
+                'Enough for browsing and messages, but video will buffer and remote CCTV viewing will struggle. Move closer to the router or use a cable, and if it stays slow, call your provider.');
+    } else if (d < 25) {
+      title = sT('سرعة أساسية كويسة', 'Decent basic speed');
+      body = sT('تكفي تصفح وفيديو HD ومكالمات، ومشاهدة كاميرا أو اتنين عن بُعد بالجودة الفرعية. لو الشبكة بتتقل وقت الذروة، المشكلة غالبًا من الخط أو الواي فاي.',
+                'Good for browsing, HD video, and calls, plus viewing one or two cameras remotely on the sub-stream. If it slows at peak times, the line or Wi-Fi is usually the cause.');
+    } else if (d < 100) {
+      title = sT('سرعة كويسة جدًا', 'Very good speed');
+      body = sT('تكفي فيديو 4K وأجهزة كتير في نفس الوقت، ومشاهدة كاميرات عن بُعد براحتك. لو لسه في بطء، راجع الكابلنج والسويتشات ومكان الراوتر.',
+                'Comfortable for 4K video, many devices at once, and remote camera viewing. If things still feel slow, check the cabling, switches, and router placement.');
+    } else {
+      title = sT('سرعة ممتازة', 'Excellent speed');
+      body = sT('خط سريع يكفي بيت أو مكتب كامل: 4K على أكتر من شاشة، كاميرات IP بمشاهدة عن بُعد، وتنزيل ملفات كبيرة من غير انتظار.',
+                'A fast line for a whole home or office: 4K on several screens, IP cameras with remote viewing, and large downloads without waiting.');
+    }
+    if (u !== null) {
+      body += ' ' + (u < 2
+        ? sT('خلي بالك: سرعة الرفع قليلة، فمشاهدة الكاميرات من بره البيت ممكن تقطع حتى لو التنزيل كويس.',
+             'Note: upload is low, so viewing cameras from outside may stutter even with good download.')
+        : u < 10
+        ? sT('سرعة الرفع تكفي مشاهدة عدد قليل من الكاميرات عن بُعد بالجودة الفرعية.',
+             'Upload is enough for remote viewing of a few cameras on the sub-stream.')
+        : sT('وسرعة الرفع مريحة لمشاهدة الكاميرات عن بُعد وإرسال الملفات الكبيرة.',
+             'Upload is comfortable for remote camera viewing and sending large files.'));
+    }
+    if (p !== null && p > 100) {
+      body += ' ' + sT('والبينج عالي شوية، وده بيبان في المكالمات والألعاب أكتر من التصفح.',
+                       'Ping is on the high side, which shows up in calls and games more than browsing.');
+    }
+    return {title: title, body: body};
+  }
+  function renderSpeed(){
+    var ph = speedState.phase;
+    var phaseLabel = {
+      idle: sT('جاهز للقياس', 'Ready to test'),
+      ping: sT('بنقيس البينج…', 'Measuring ping…'),
+      down: sT('سرعة التنزيل', 'Download speed'),
+      up: sT('سرعة الرفع', 'Upload speed'),
+      done: sT('سرعة التنزيل', 'Download speed'),
+      error: sT('حصلت مشكلة', 'Something went wrong')
+    }[ph];
+    speedEls.phase.textContent = phaseLabel;
+    var shown = (ph === 'down' || ph === 'up') ? speedState.live
+      : (ph === 'done' ? speedState.down : null);
+    speedEls.num.textContent = fmtSpeed(shown);
+    speedEls.unit.textContent = 'Mbps';
+    speedEls.gauge.style.setProperty('--p', gaugePct(shown).toFixed(1));
+    speedEls.valPing.textContent = speedState.ping === null ? '—' : String(Math.round(speedState.ping));
+    speedEls.valDown.textContent = fmtSpeed(speedState.down);
+    speedEls.valUp.textContent = fmtSpeed(speedState.up);
+    speedEls.metricPing.classList.toggle('active', ph === 'ping');
+    speedEls.metricDown.classList.toggle('active', ph === 'down');
+    speedEls.metricUp.classList.toggle('active', ph === 'up');
+    var testing = ph === 'ping' || ph === 'down' || ph === 'up';
+    speedEls.start.disabled = testing;
+    speedEls.startLabel.textContent = testing
+      ? sT('جاري القياس… استنى ثواني', 'Testing… a few seconds')
+      : (ph === 'done' || ph === 'error')
+        ? sT('قيس تاني', 'Test again')
+        : sT('ابدأ اختبار السرعة', 'Start speed test');
+    if (!testing) speedEls.bar.style.width = ph === 'done' ? '100%' : '0%';
+    if (ph === 'idle') {
+      speedEls.status.textContent = sT('دوس «ابدأ» وهنقيس البينج والتنزيل والرفع في حوالي 20 ثانية.',
+                                       'Tap Start and we will measure ping, download, and upload in about 20 seconds.');
+    } else if (ph === 'ping') {
+      speedEls.status.textContent = sT('بنقيس زمن الاستجابة…', 'Measuring response time…');
+    } else if (ph === 'down') {
+      speedEls.status.textContent = sT('بننزّل بيانات تجريبية عشان نقيس السرعة…', 'Downloading test data to measure speed…');
+    } else if (ph === 'up') {
+      speedEls.status.textContent = sT('بنرفع بيانات تجريبية عشان نقيس سرعة الرفع…', 'Uploading test data to measure upload speed…');
+    } else if (ph === 'done') {
+      speedEls.status.textContent = sT('خلصنا — دي نتيجتك التقديرية دلوقتي.', 'Done — here is your estimated result right now.');
+    } else if (ph === 'error') {
+      speedEls.status.textContent = sT('القياس ما كملش — يمكن النت فصل أو السيرفر مش بيرد. جرّب تاني، أو استخدم fast.com أو speedtest.net من تحت.',
+                                       'The test did not finish — the connection may have dropped or the server is not responding. Try again, or use fast.com / speedtest.net below.');
+    }
+    if (ph === 'done' && speedState.down !== null) {
+      var v = speedVerdictText();
+      speedEls.verdictTitle.textContent = v.title;
+      speedEls.verdictText.textContent = v.body;
+      speedEls.verdict.hidden = false;
+    } else if (ph !== 'done') {
+      speedEls.verdict.hidden = true;
+    }
+  }
+  function speedLangChanged(){ renderSpeed(); }
+
+  function measurePing(){
+    var times = [];
+    var chain = Promise.resolve();
+    for (var i = 0; i < 6; i++) {
+      (function(idx){
+        chain = chain.then(function(){
+          var t0 = performance.now();
+          return fetch('https://speed.cloudflare.com/__down?bytes=0&r=' + Math.random(),
+                       {cache: 'no-store'})
+            .then(function(r){ return r.text(); })
+            .then(function(){ if (idx > 0) times.push(performance.now() - t0); });
+        });
+      })(i);
+    }
+    return chain.then(function(){
+      if (!times.length) throw new Error('ping failed');
+      times.sort(function(a, b){ return a - b; });
+      return times[Math.floor(times.length / 2)];
+    });
+  }
+  function measureDownload(){
+    var CAP = 50e6, MAX_MS = 9000, WORKERS = 4;
+    var bytes = 0, start = performance.now(), stopAt = null;
+    var controllers = [];
+    function worker(){
+      if (stopAt !== null) return Promise.resolve();
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      if (ctrl) controllers.push(ctrl);
+      return fetch('https://speed.cloudflare.com/__down?bytes=10000000&r=' + Math.random(),
+                   {cache: 'no-store', signal: ctrl ? ctrl.signal : undefined})
+        .then(function(res){
+          if (!res.ok || !res.body) throw new Error('download failed');
+          var reader = res.body.getReader();
+          function pump(){
+            return reader.read().then(function(chunk){
+              if (chunk.done) return null;
+              bytes += chunk.value.length;
+              if (stopAt !== null) { try { reader.cancel(); } catch (e) {} return null; }
+              return pump();
+            });
+          }
+          return pump();
+        })
+        .then(function(){ return worker(); })
+        .catch(function(){ return null; });
+    }
+    var jobs = [];
+    for (var i = 0; i < WORKERS; i++) jobs.push(worker());
+    return new Promise(function(resolve){
+      var tick = setInterval(function(){
+        var elapsed = performance.now() - start;
+        speedState.live = bytes * 8 / (elapsed / 1000) / 1e6;
+        speedEls.bar.style.width = (15 + 45 * Math.min(1, Math.max(elapsed / MAX_MS, bytes / CAP))) + '%';
+        renderSpeed();
+        if (elapsed >= MAX_MS || bytes >= CAP) {
+          clearInterval(tick);
+          stopAt = performance.now();
+          controllers.forEach(function(c){ try { c.abort(); } catch (e) {} });
+          var secs = (stopAt - start) / 1000;
+          resolve(bytes > 100000 ? bytes * 8 / secs / 1e6 : null);
+        }
+      }, 200);
+    });
+  }
+  function measureUpload(){
+    var CAP = 20e6, MAX_MS = 8000, WORKERS = 3;
+    var data = new Uint8Array(8e6);
+    for (var off = 0; off < data.length; off += 65536) {
+      crypto.getRandomValues(data.subarray(off, Math.min(off + 65536, data.length)));
+    }
+    var blob = new Blob([data], {type: 'text/plain'});
+    var sent = 0, start = performance.now(), stopped = false;
+    var xhrs = [];
+    function worker(){
+      if (stopped) return;
+      var xhr = new XMLHttpRequest();
+      xhrs.push(xhr);
+      var last = 0;
+      xhr.open('POST', 'https://speed.cloudflare.com/__up?r=' + Math.random(), true);
+      xhr.upload.onprogress = function(e){ sent += e.loaded - last; last = e.loaded; };
+      xhr.onload = function(){ worker(); };
+      xhr.onerror = function(){};
+      xhr.onabort = function(){};
+      xhr.send(blob);
+    }
+    for (var i = 0; i < WORKERS; i++) worker();
+    return new Promise(function(resolve){
+      var tick = setInterval(function(){
+        var elapsed = performance.now() - start;
+        speedState.live = sent * 8 / (elapsed / 1000) / 1e6;
+        speedEls.bar.style.width = (60 + 40 * Math.min(1, Math.max(elapsed / MAX_MS, sent / CAP))) + '%';
+        renderSpeed();
+        if (elapsed >= MAX_MS || sent >= CAP) {
+          clearInterval(tick);
+          stopped = true;
+          var secs = elapsed / 1000;
+          xhrs.forEach(function(x){ try { x.abort(); } catch (e) {} });
+          resolve(sent > 50000 ? sent * 8 / secs / 1e6 : null);
+        }
+      }, 200);
+    });
+  }
+  speedEls.start.addEventListener('click', function(){
+    if (speedState.phase === 'ping' || speedState.phase === 'down' || speedState.phase === 'up') return;
+    speedState = {phase:'ping', ping:null, down:null, up:null, live:null};
+    speedEls.bar.style.width = '5%';
+    renderSpeed();
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({path: 'speed-test', title: 'Speed test started', event: true});
+    }
+    measurePing()
+      .then(function(ping){
+        speedState.ping = ping;
+        speedState.phase = 'down';
+        speedState.live = null;
+        speedEls.bar.style.width = '15%';
+        renderSpeed();
+        return measureDownload();
+      })
+      .then(function(down){
+        if (down === null) throw new Error('download failed');
+        speedState.down = down;
+        speedState.phase = 'up';
+        speedState.live = null;
+        renderSpeed();
+        return measureUpload();
+      })
+      .then(function(up){
+        speedState.up = up;
+        speedState.phase = 'done';
+        speedState.live = null;
+        renderSpeed();
+      })
+      .catch(function(){
+        speedState.phase = speedState.down !== null ? 'done' : 'error';
+        speedState.live = null;
+        renderSpeed();
+      });
+  });
+  renderSpeed();
+
   // ===== Bilingual AR / EN =====
   var SERIES_EN = ['IOSH Safety','Practical Electrical','Classic Control','Fiber Optics','Solar Energy','Distribution Panels','CCTV Cameras','Network Cabling'];
   var LESSONS_EN = [
@@ -3266,7 +3650,7 @@
 
   // Header + hero
   ET(q('.brand > span:last-child'), ['Ibrahim Hefzi', 'LV Electrical • Light Current • Fiber']);
-  ['Home','About','Services','Series','Certificates','Request','Calculator','FAQ','Laws','Elec. Calculators','Reviews','Contact'].forEach(function(t, i){ E(qa('.nav-links a')[i], t); });
+  ['Home','About','Services','Series','Certificates','Request','Calculator','FAQ','Laws','Elec. Calculators','Reviews','Speed Test','Contact'].forEach(function(t, i){ E(qa('.nav-links a')[i], t); });
   ET(q('.nav-cta'), ['WhatsApp']);
   ET(q('.eyebrow'), [' 20+ years of experience — Kuwait & Egypt']);
   ET(q('.hero h1'), ['Ibrahim ', 'Hefzi']);
@@ -3476,6 +3860,7 @@
     updateCalc();
     updateEcalc();
     updateReview();
+    speedLangChanged();
     if (currentIdx < 0) vplayer.setAttribute('aria-label', en ? 'Lesson video player' : 'مشغّل فيديو الدرس');
     playLabel();
     var vLabel = document.getElementById('visitorLabel');
