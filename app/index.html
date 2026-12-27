@@ -128,7 +128,24 @@ footer a{color:var(--cyan2)}
   </main>
 
 
-  <footer>
+  
+<section class="card" id="reviewCard">
+<h2 id="reviewTitle">Rate us after the job ⭐</h2>
+<label id="techLabel">Technician name</label><input id="techName">
+<label id="starsLabel">Your rating</label>
+<div id="stars" style="font-size:34px;cursor:pointer">☆☆☆☆☆</div>
+<label id="commentLabel">Your comment / complaint الشكاوى</label><textarea id="reviewComment" rows="3"></textarea>
+<button id="reviewBtn" class="primary" type="button">Send rating</button>
+<p id="reviewMsg"></p>
+</section>
+<script>
+let rating=0;const stars=document.getElementById('stars');
+stars.onclick=e=>{const r=stars.getBoundingClientRect();let i=Math.ceil((e.clientX-r.left)/r.width*5);if(document.documentElement.dir==='rtl')i=6-i;rating=Math.max(1,Math.min(5,i));stars.textContent='★'.repeat(rating)+'☆'.repeat(5-rating)};
+document.getElementById('reviewBtn').onclick=async()=>{const ar=document.documentElement.lang==='ar';if(!rating){document.getElementById('reviewMsg').textContent=ar?'اختر عدد النجوم':'Choose stars';return}
+await fetch('https://formsubmit.co/ajax/36073745aa2bf170b54d06e90b8e186e',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({_subject:'PowerLink rating',technician:document.getElementById('techName').value,rating:rating+' stars',comment:document.getElementById('reviewComment').value})});
+document.getElementById('reviewMsg').textContent=ar?'شكرًا لتقييمك':'Thank you for your rating'};
+</script>
+<footer>
     <span id="footerLine">PowerLink — كهرباء ⚡ كاميرات مراقبة 📹 فايبر وشبكات 🌐</span><br>
     <a href="https://powerlinkeg.github.io" target="_blank" rel="noopener"><span id="footerVisit">زور موقعنا</span>: powerlinkeg.github.io</a>
   <br><span id="visitorCount"></span></footer>
