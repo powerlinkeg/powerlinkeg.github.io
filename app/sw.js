@@ -1,6 +1,6 @@
 "use strict";
 /* PowerLink service-request PWA — app-shell cache */
-var CACHE = "powerlink-app-v1";
+var CACHE = "powerlink-app-v2";
 var SHELL = [
   "./",
   "./index.html",
