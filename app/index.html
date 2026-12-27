@@ -73,7 +73,7 @@ textarea{min-height:96px;resize:vertical}
 .btn small{display:block;font-weight:600;font-size:13px;opacity:.92;margin-top:3px;direction:ltr}
 .calls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn-call{background:rgba(56,214,245,.14);color:var(--cyan2);border:1px solid var(--border);font-size:15px;padding:13px 8px}
-.err{display:none;color:var(--danger);font-weight:700;margin-top:14px;text-align:center}
+.status{display:none;font-weight:700;margin-top:14px;text-align:center;line-height:1.7}.status.ok{color:var(--ok)}.status.bad{color:var(--danger)}.btn-send{background:linear-gradient(135deg,var(--cyan),#1b8fd6);color:#03263a}.btn-send:disabled{opacity:.6;cursor:wait}.err{display:none;color:var(--danger);font-weight:700;margin-top:14px;text-align:center}
 .hint{color:var(--muted);font-size:13px;text-align:center;margin-top:12px;line-height:1.7}
 #installBtn{display:none;background:linear-gradient(135deg,var(--cyan),#1b8fd6);color:#03263a}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:2}
@@ -117,22 +117,12 @@ footer a{color:var(--cyan2)}
 
       <p class="err" id="err"></p>
 
-      <label>ابعت الطلب واتساب على:</label>
-      <div class="dest">
-        <button class="btn btn-wa" type="submit" data-dest="kw" style="margin-top:0">🇰🇼 واتساب الكويت<small>+965 6092 7191</small></button>
-        <button class="btn btn-wa" type="submit" data-dest="eg" style="margin-top:0">🇪🇬 واتساب مصر<small>+20 105 544 2442</small></button>
-      </div>
-      <p class="hint">هيتفتح واتساب ورسالتك جاهزة، دوس إرسال بس وطلبك يوصلنا على طول.</p>
+      <button class="btn btn-send" id="sendBtn" type="submit">إرسال الطلب</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="hint">دوس إرسال وطلبك هيوصلنا على طول، وهنرجع نتواصل معاك.</p>
     </form>
   </main>
 
-  <section class="card">
-    <h2>أو كلّمنا مباشرة</h2>
-    <div class="calls">
-      <a class="btn btn-call" href="tel:+96560927191">📞 الكويت<br><span dir="ltr">+965 6092 7191</span></a>
-      <a class="btn btn-call" href="tel:+201055442442">📞 مصر<br><span dir="ltr">+20 105 544 2442</span></a>
-    </div>
-  </section>
 
   <footer>
     PowerLink — كهرباء ⚡ كاميرات مراقبة 📹 فايبر وشبكات 🌐<br>
@@ -152,7 +142,6 @@ var SERVICES = [
   {id:"maintenance",icon:"🛠️", label:"صيانة وإشراف"}
 ];
 var TIMINGS = ["في أقرب وقت","النهاردة","بكرة","موعد نتفق عليه"];
-var NUMBERS = {kw:"96560927191", eg:"201055442442"};
 var selectedService = null;
 var selectedTiming = TIMINGS[0];
 
@@ -186,8 +175,9 @@ function val(id){ return document.getElementById(id).value.trim(); }
 
 document.getElementById("reqForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var dest = (e.submitter && e.submitter.dataset && e.submitter.dataset.dest) || "kw";
   var err = document.getElementById("err");
+  var status = document.getElementById("status");
+  var btn = document.getElementById("sendBtn");
   var name = val("name"), phone = val("phone"), area = val("area"), details = val("details");
   var urgent = document.getElementById("urgent").checked;
   var missing = [];
@@ -202,18 +192,44 @@ document.getElementById("reqForm").addEventListener("submit", function(e){
     return;
   }
   err.style.display = "none";
-  var lines = [
-    "طلب خدمة جديد من تطبيق PowerLink ⚡",
-    "الخدمة: " + selectedService.label,
-    "الاسم: " + name,
-    "الموبايل: " + phone,
-    "المنطقة: " + area
-  ];
-  if(details) lines.push("التفاصيل: " + details);
-  lines.push("الموعد المناسب: " + selectedTiming);
-  if(urgent) lines.push("🚨 الموضوع عاجل");
-  var url = "https://wa.me/" + NUMBERS[dest] + "?text=" + encodeURIComponent(lines.join("\n"));
-  window.open(url, "_blank", "noopener");
+  status.className = "status";
+  status.textContent = "جاري إرسال طلبك…";
+  status.style.display = "block";
+  btn.disabled = true;
+  btn.textContent = "جاري الإرسال…";
+  fetch("https://formsubmit.co/ajax/ibrahemhefzi86@gmail.com", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "Accept": "application/json"},
+    body: JSON.stringify({
+      service: selectedService.label,
+      name: name,
+      phone: phone,
+      area: area,
+      details: details || "—",
+      timing: selectedTiming,
+      urgent: urgent ? "نعم — عاجل" : "لا",
+      _subject: "طلب خدمة PowerLink جديد",
+      _template: "table"
+    })
+  }).then(function(res){
+    if(!res.ok) throw new Error("send failed");
+    return res.json().catch(function(){ return {}; });
+  }).then(function(){
+    status.className = "status ok";
+    status.textContent = "✅ تم إرسال طلبك، هنتواصل معاك قريب";
+    document.getElementById("reqForm").reset();
+    selectedService = null;
+    selectedTiming = TIMINGS[0];
+    Array.prototype.forEach.call(document.getElementById("services").children, function(c){ c.setAttribute("aria-checked","false"); });
+    Array.prototype.forEach.call(document.getElementById("timings").children, function(c,i){ c.setAttribute("aria-checked", i===0 ? "true" : "false"); });
+  }).catch(function(){
+    status.className = "status bad";
+    status.textContent = "حصلت مشكلة في الإرسال، من فضلك حاول تاني.";
+  }).finally(function(){
+    btn.disabled = false;
+    btn.textContent = "إرسال الطلب";
+    status.scrollIntoView({behavior:"smooth", block:"center"});
+  });
 });
 
 /* Install prompt (Android/Chrome) */
