@@ -118,6 +118,7 @@ footer a{color:var(--cyan2)}
       <p class="err" id="err"></p>
 
       <button class="btn btn-send" id="sendBtn" type="submit">إرسال الطلب</button>
+      <button class="btn" id="shareBtn" type="button" style="margin-top:10px;background:#0e2a5c;color:#fff;border:1px solid #22d3ee">📤 شارك التطبيق</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <p class="hint">دوس إرسال وطلبك هيوصلنا على طول، وهنرجع نتواصل معاك.</p>
     </form>
@@ -257,6 +258,7 @@ if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(function(){ /* offline support optional */ });
   });
 }
+document.getElementById("shareBtn").addEventListener("click",async()=>{const d={title:"PowerLink طلب خدمة",text:"اطلب خدمة كهرباء وكاميرات وفايبر من تطبيق PowerLink",url:"https://powerlinkeg.github.io/app/"};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(d.url);alert("اتنسخ لينك التطبيق")}});
 </script>
 </body>
 </html>
