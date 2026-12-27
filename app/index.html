@@ -81,7 +81,7 @@ footer a{color:var(--cyan2)}
 .langbar{display:flex;justify-content:flex-end}
 #langBtn{background:rgba(56,214,245,.14);color:var(--cyan2);border:1px solid var(--border);border-radius:999px;padding:8px 18px;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer}
 @media (max-width:380px){.services{grid-template-columns:1fr 1fr}.dest,.calls{grid-template-columns:1fr}}
-</style>
+#visitorCount{font-weight:900;font-size:18px;animation:vc 2s linear infinite}@keyframes vc{0%{color:#22d3ee}33%{color:#facc15}66%{color:#4ade80}100%{color:#22d3ee}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -324,5 +324,5 @@ if("serviceWorker" in navigator){
 }
 document.getElementById("shareBtn").addEventListener("click",async()=>{const d={title:t().shareTitle,text:t().shareText,url:"https://powerlinkeg.github.io/app/"};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(d.url);alert(t().copied)}});
 </script>
-<script data-goatcounter="https://ibrahimhefzi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>fetch("https://ibrahimhefzi.goatcounter.com/counter/%2Fapp%2F.json").then(r=>r.json()).then(d=>{document.getElementById("visitorCount").textContent="👥 "+d.count}).catch(()=>{})</script></body>
+<script data-goatcounter="https://ibrahimhefzi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>fetch("https://ibrahimhefzi.goatcounter.com/counter/%2Fapp%2F.json").then(r=>r.json()).then(d=>{document.getElementById("visitorCount").textContent=(document.documentElement.lang==="ar"?"عدد الزوار: ":"Visitors: ")+d.count}).catch(()=>{})</script></body>
 </html>
