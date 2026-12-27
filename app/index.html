@@ -131,7 +131,7 @@ footer a{color:var(--cyan2)}
   <footer>
     <span id="footerLine">PowerLink — كهرباء ⚡ كاميرات مراقبة 📹 فايبر وشبكات 🌐</span><br>
     <a href="https://powerlinkeg.github.io" target="_blank" rel="noopener"><span id="footerVisit">زور موقعنا</span>: powerlinkeg.github.io</a>
-  </footer>
+  <br><span id="visitorCount"></span></footer>
 </div>
 
 <script>
@@ -324,5 +324,5 @@ if("serviceWorker" in navigator){
 }
 document.getElementById("shareBtn").addEventListener("click",async()=>{const d={title:t().shareTitle,text:t().shareText,url:"https://powerlinkeg.github.io/app/"};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(d.url);alert(t().copied)}});
 </script>
-<script data-goatcounter="https://ibrahimhefzi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+<script data-goatcounter="https://ibrahimhefzi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>fetch("https://ibrahimhefzi.goatcounter.com/counter/%2Fapp%2F.json").then(r=>r.json()).then(d=>{document.getElementById("visitorCount").textContent="👥 "+d.count}).catch(()=>{})</script></body>
 </html>
