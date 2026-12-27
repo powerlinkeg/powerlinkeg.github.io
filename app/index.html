@@ -78,14 +78,17 @@ textarea{min-height:96px;resize:vertical}
 #installBtn{display:none;background:linear-gradient(135deg,var(--cyan),#1b8fd6);color:#03263a}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:2}
 footer a{color:var(--cyan2)}
+.langbar{display:flex;justify-content:flex-end}
+#langBtn{background:rgba(56,214,245,.14);color:var(--cyan2);border:1px solid var(--border);border-radius:999px;padding:8px 18px;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer}
 @media (max-width:380px){.services{grid-template-columns:1fr 1fr}.dest,.calls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="langbar"><button id="langBtn" type="button" aria-label="Switch language">EN</button></div>
   <header>
     <div class="bolt" aria-hidden="true">⚡</div>
-    <h1><span class="pl">PowerLink</span> طلب خدمة</h1>
+    <h1><span class="pl">PowerLink</span> <span id="titleSuffix">طلب خدمة</span></h1>
     
     <a class="site" href="https://powerlinkeg.github.io" target="_blank" rel="noopener">powerlinkeg.github.io</a>
   </header>
@@ -93,61 +96,92 @@ footer a{color:var(--cyan2)}
   <button id="installBtn" class="btn" type="button">📲 ثبّت التطبيق على موبايلك</button>
 
   <main class="card">
-    <h2>اطلب خدمتك في دقيقة</h2>
+    <h2 id="formTitle">اطلب خدمتك في دقيقة</h2>
     <form id="reqForm" novalidate>
-      <label>نوع الخدمة <span class="req">*</span></label>
+      <label><span id="lblService">نوع الخدمة</span> <span class="req">*</span></label>
       <div class="services" id="services" role="radiogroup" aria-label="نوع الخدمة"></div>
 
-      <label for="name">الاسم <span class="req">*</span></label>
+      <label for="name"><span id="lblName">الاسم</span> <span class="req">*</span></label>
       <input id="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
 
-      <label for="phone">رقم الموبايل <span class="req">*</span></label>
+      <label for="phone"><span id="lblPhone">رقم الموبايل</span> <span class="req">*</span></label>
       <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
 
-      <label for="area">المنطقة / العنوان <span class="req">*</span></label>
+      <label for="area"><span id="lblArea">المنطقة / العنوان</span> <span class="req">*</span></label>
       <input id="area" type="text" autocomplete="street-address" placeholder="مثال: حولي — الكويت / مدينة نصر — مصر">
 
-      <label for="details">تفاصيل الطلب</label>
+      <label for="details" id="lblDetails">تفاصيل الطلب</label>
       <textarea id="details" placeholder="اكتب تفاصيل الشغل المطلوب…"></textarea>
 
-      <label>الموعد المناسب</label>
+      <label id="lblTiming">الموعد المناسب</label>
       <div class="row" id="timings" role="radiogroup" aria-label="الموعد المناسب"></div>
 
-      <label class="urgent"><input type="checkbox" id="urgent"> 🚨 الموضوع عاجل</label>
+      <label class="urgent"><input type="checkbox" id="urgent"> 🚨 <span id="lblUrgent">الموضوع عاجل</span></label>
 
       <p class="err" id="err"></p>
 
       <button class="btn btn-send" id="sendBtn" type="submit">إرسال الطلب</button>
       <button class="btn" id="shareBtn" type="button" style="margin-top:10px;background:#0e2a5c;color:#fff;border:1px solid #22d3ee">📤 شارك التطبيق</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="hint">دوس إرسال وطلبك هيوصلنا على طول، وهنرجع نتواصل معاك.</p>
+      <p class="hint" id="hint">دوس إرسال وطلبك هيوصلنا على طول، وهنرجع نتواصل معاك.</p>
     </form>
   </main>
 
 
   <footer>
-    PowerLink — كهرباء ⚡ كاميرات مراقبة 📹 فايبر وشبكات 🌐<br>
-    <a href="https://powerlinkeg.github.io" target="_blank" rel="noopener">زور موقعنا: powerlinkeg.github.io</a>
+    <span id="footerLine">PowerLink — كهرباء ⚡ كاميرات مراقبة 📹 فايبر وشبكات 🌐</span><br>
+    <a href="https://powerlinkeg.github.io" target="_blank" rel="noopener"><span id="footerVisit">زور موقعنا</span>: powerlinkeg.github.io</a>
   </footer>
 </div>
 
 <script>
 "use strict";
 var SERVICES = [
-  {id:"electrical", icon:"⚡", label:"كهرباء"},
-  {id:"cctv",       icon:"📹", label:"كاميرات مراقبة"},
-  {id:"fiber",      icon:"🌐", label:"فايبر أوبتك"},
-  {id:"network",    icon:"🔌", label:"شبكات وكابلنج"},
-  {id:"panels",     icon:"🗄️", label:"لوحات وكلاسيك كنترول"},
-  {id:"solar",      icon:"☀️", label:"طاقة شمسية"},
-  {id:"maintenance",icon:"🛠️", label:"صيانة وإشراف"}
+  {id:"electrical", icon:"⚡", ar:"كهرباء", en:"Electrical"},
+  {id:"cctv",       icon:"📹", ar:"كاميرات مراقبة", en:"CCTV Cameras"},
+  {id:"fiber",      icon:"🌐", ar:"فايبر أوبتك", en:"Fiber Optics"},
+  {id:"network",    icon:"🔌", ar:"شبكات وكابلنج", en:"Networks & Cabling"},
+  {id:"panels",     icon:"🗄️", ar:"لوحات وكلاسيك كنترول", en:"Panels & Classic Control"},
+  {id:"solar",      icon:"☀️", ar:"طاقة شمسية", en:"Solar Energy"},
+  {id:"maintenance",icon:"🛠️", ar:"صيانة وإشراف", en:"Maintenance & Supervision"}
 ];
-var TIMINGS = ["في أقرب وقت","النهاردة","بكرة","موعد نتفق عليه"];
+var TIMINGS = [
+  {id:"asap", ar:"في أقرب وقت", en:"As soon as possible"},
+  {id:"today", ar:"النهاردة", en:"Today"},
+  {id:"tomorrow", ar:"بكرة", en:"Tomorrow"},
+  {id:"agree", ar:"موعد نتفق عليه", en:"By appointment"}
+];
+var I18N = {
+  ar:{docTitle:"PowerLink | طلب خدمة",titleSuffix:"طلب خدمة",install:"📲 ثبّت التطبيق على موبايلك",
+    formTitle:"اطلب خدمتك في دقيقة",service:"نوع الخدمة",name:"الاسم",phone:"رقم الموبايل",
+    area:"المنطقة / العنوان",details:"تفاصيل الطلب",timing:"الموعد المناسب",urgent:"الموضوع عاجل",
+    namePh:"اسمك الكريم",areaPh:"مثال: حولي — الكويت / مدينة نصر — مصر",detailsPh:"اكتب تفاصيل الشغل المطلوب…",
+    send:"إرسال الطلب",share:"📤 شارك التطبيق",sending:"جاري الإرسال…",sendingStatus:"جاري إرسال طلبك…",
+    success:"✅ تم إرسال طلبك، هنتواصل معاك قريب",error:"حصلت مشكلة في الإرسال، من فضلك حاول تاني.",
+    pleaseComplete:"من فضلك كمّل: ",sep:"، ",hint:"دوس إرسال وطلبك هيوصلنا على طول، وهنرجع نتواصل معاك.",
+    footer:"PowerLink — كهرباء ⚡ كاميرات مراقبة 📹 فايبر وشبكات 🌐",visit:"زور موقعنا",
+    shareTitle:"PowerLink طلب خدمة",shareText:"اطلب خدمة كهرباء وكاميرات وفايبر من تطبيق PowerLink",
+    copied:"اتنسخ لينك التطبيق",toggle:"EN"},
+  en:{docTitle:"PowerLink | Request a Service",titleSuffix:"Request a Service",install:"📲 Install the app on your phone",
+    formTitle:"Request your service in a minute",service:"Service type",name:"Name",phone:"Mobile number",
+    area:"Area / Address",details:"Request details",timing:"Preferred time",urgent:"This is urgent",
+    namePh:"Your name",areaPh:"e.g. Hawally — Kuwait / Nasr City — Egypt",detailsPh:"Describe the work you need…",
+    send:"Send request",share:"📤 Share the app",sending:"Sending…",sendingStatus:"Sending your request…",
+    success:"✅ Your request has been sent, we will contact you soon",error:"Something went wrong, please try again.",
+    pleaseComplete:"Please complete: ",sep:", ",hint:"Tap send and your request reaches us right away; we will get back to you.",
+    footer:"PowerLink — Electrical ⚡ CCTV 📹 Fiber & Networks 🌐",visit:"Visit our website",
+    shareTitle:"PowerLink — Request a Service",shareText:"Request electrical, CCTV and fiber services from the PowerLink app",
+    copied:"App link copied",toggle:"عربي"}
+};
+var lang = "ar";
+try{ lang = localStorage.getItem("powerlink-lang") === "en" ? "en" : "ar"; }catch(e){}
+function t(){ return I18N[lang]; }
 var selectedService = null;
 var selectedTiming = TIMINGS[0];
 
 function buildChoices(containerId, items, getLabel, getIcon, onPick, initial) {
   var box = document.getElementById(containerId);
+  box.innerHTML = "";
   items.forEach(function(item, i){
     var el = document.createElement("div");
     el.className = getIcon ? "service" : "chip";
@@ -165,12 +199,49 @@ function buildChoices(containerId, items, getLabel, getIcon, onPick, initial) {
     box.appendChild(el);
   });
 }
-buildChoices("services", SERVICES,
-  function(s){ return s.label; }, function(s){ return s.icon; },
-  function(s){ selectedService = s; }, null);
-buildChoices("timings", TIMINGS,
-  function(t){ return t; }, null,
-  function(t){ selectedTiming = t; }, TIMINGS[0]);
+function buildAllChoices(){
+  buildChoices("services", SERVICES,
+    function(s){ return s[lang]; }, function(s){ return s.icon; },
+    function(s){ selectedService = s; }, selectedService);
+  buildChoices("timings", TIMINGS,
+    function(x){ return x[lang]; }, null,
+    function(x){ selectedTiming = x; }, selectedTiming);
+}
+function applyLang(){
+  var d = t();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = d.docTitle;
+  document.getElementById("langBtn").textContent = d.toggle;
+  document.getElementById("titleSuffix").textContent = d.titleSuffix;
+  document.getElementById("installBtn").textContent = d.install;
+  document.getElementById("formTitle").textContent = d.formTitle;
+  document.getElementById("lblService").textContent = d.service;
+  document.getElementById("lblName").textContent = d.name;
+  document.getElementById("lblPhone").textContent = d.phone;
+  document.getElementById("lblArea").textContent = d.area;
+  document.getElementById("lblDetails").textContent = d.details;
+  document.getElementById("lblTiming").textContent = d.timing;
+  document.getElementById("lblUrgent").textContent = d.urgent;
+  document.getElementById("name").placeholder = d.namePh;
+  document.getElementById("area").placeholder = d.areaPh;
+  document.getElementById("details").placeholder = d.detailsPh;
+  document.getElementById("phone").style.textAlign = lang === "ar" ? "right" : "left";
+  document.getElementById("services").setAttribute("aria-label", d.service);
+  document.getElementById("timings").setAttribute("aria-label", d.timing);
+  document.getElementById("sendBtn").textContent = d.send;
+  document.getElementById("shareBtn").textContent = d.share;
+  document.getElementById("hint").textContent = d.hint;
+  document.getElementById("footerLine").textContent = d.footer;
+  document.getElementById("footerVisit").textContent = d.visit;
+  buildAllChoices();
+}
+document.getElementById("langBtn").addEventListener("click", function(){
+  lang = lang === "ar" ? "en" : "ar";
+  try{ localStorage.setItem("powerlink-lang", lang); }catch(e){}
+  applyLang();
+});
+applyLang();
 
 function val(id){ return document.getElementById(id).value.trim(); }
 
@@ -182,32 +253,30 @@ document.getElementById("reqForm").addEventListener("submit", function(e){
   var name = val("name"), phone = val("phone"), area = val("area"), details = val("details");
   var urgent = document.getElementById("urgent").checked;
   var missing = [];
-  if(!selectedService) missing.push("نوع الخدمة");
-  if(!name) missing.push("الاسم");
-  if(!phone) missing.push("رقم الموبايل");
-  if(!area) missing.push("المنطقة");
+  if(!selectedService) missing.push(t().service);
+  if(!name) missing.push(t().name);
+  if(!phone) missing.push(t().phone);
+  if(!area) missing.push(t().area);
   if(missing.length){
-    err.textContent = "من فضلك كمّل: " + missing.join("، ");
+    err.textContent = t().pleaseComplete + missing.join(t().sep);
     err.style.display = "block";
     err.scrollIntoView({behavior:"smooth", block:"center"});
     return;
   }
   err.style.display = "none";
   status.className = "status";
-  status.textContent = "جاري إرسال طلبك…";
+  status.textContent = t().sendingStatus;
   status.style.display = "block";
   btn.disabled = true;
-  btn.textContent = "جاري الإرسال…";
+  btn.textContent = t().sending;
   fetch("https://formsubmit.co/ajax/ibrahemhefzi86@gmail.com", {
     method: "POST",
     headers: {"Content-Type": "application/json", "Accept": "application/json"},
     body: JSON.stringify({
-      service: selectedService.label,
-      name: name,
-      phone: phone,
-      area: area,
+      service: selectedService.ar + " / " + selectedService.en,
+      name: name, phone: phone, area: area,
       details: details || "—",
-      timing: selectedTiming,
+      timing: selectedTiming.ar + " / " + selectedTiming.en,
       urgent: urgent ? "نعم — عاجل" : "لا",
       _subject: "طلب خدمة PowerLink جديد",
       _template: "table"
@@ -217,23 +286,21 @@ document.getElementById("reqForm").addEventListener("submit", function(e){
     return res.json().catch(function(){ return {}; });
   }).then(function(){
     status.className = "status ok";
-    status.textContent = "✅ تم إرسال طلبك، هنتواصل معاك قريب";
+    status.textContent = t().success;
     document.getElementById("reqForm").reset();
     selectedService = null;
     selectedTiming = TIMINGS[0];
-    Array.prototype.forEach.call(document.getElementById("services").children, function(c){ c.setAttribute("aria-checked","false"); });
-    Array.prototype.forEach.call(document.getElementById("timings").children, function(c,i){ c.setAttribute("aria-checked", i===0 ? "true" : "false"); });
+    buildAllChoices();
   }).catch(function(){
     status.className = "status bad";
-    status.textContent = "حصلت مشكلة في الإرسال، من فضلك حاول تاني.";
+    status.textContent = t().error;
   }).finally(function(){
     btn.disabled = false;
-    btn.textContent = "إرسال الطلب";
+    btn.textContent = t().send;
     status.scrollIntoView({behavior:"smooth", block:"center"});
   });
 });
 
-/* Install prompt (Android/Chrome) */
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){
   e.preventDefault();
@@ -251,14 +318,12 @@ document.getElementById("installBtn").addEventListener("click", function(){
 window.addEventListener("appinstalled", function(){
   document.getElementById("installBtn").style.display = "none";
 });
-
-/* Service worker */
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){ /* offline support optional */ });
+    navigator.serviceWorker.register("sw.js").catch(function(){});
   });
 }
-document.getElementById("shareBtn").addEventListener("click",async()=>{const d={title:"PowerLink طلب خدمة",text:"اطلب خدمة كهرباء وكاميرات وفايبر من تطبيق PowerLink",url:"https://powerlinkeg.github.io/app/"};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(d.url);alert("اتنسخ لينك التطبيق")}});
+document.getElementById("shareBtn").addEventListener("click",async()=>{const d={title:t().shareTitle,text:t().shareText,url:"https://powerlinkeg.github.io/app/"};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(d.url);alert(t().copied)}});
 </script>
 </body>
 </html>
