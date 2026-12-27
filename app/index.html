@@ -173,8 +173,7 @@ var I18N = {
     shareTitle:"PowerLink — Request a Service",shareText:"Request electrical, CCTV and fiber services from the PowerLink app",
     copied:"App link copied",toggle:"عربي"}
 };
-var lang = "ar";
-try{ lang = localStorage.getItem("powerlink-lang") === "en" ? "en" : "ar"; }catch(e){}
+var lang = "en";
 function t(){ return I18N[lang]; }
 var selectedService = null;
 var selectedTiming = TIMINGS[0];
