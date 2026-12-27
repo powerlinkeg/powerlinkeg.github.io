@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081937">
+<meta name="description" content="PowerLink — اطلب خدمة كهرباء أو كاميرات مراقبة أو فايبر وشبكات من إبراهيم حفظي">
+<title>PowerLink | طلب خدمة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PowerLink">
+<style>
+:root{
+  --navy:#081937; --navy2:#0b2450; --cyan:#38d6f5; --cyan2:#7ce7ff;
+  --text:#f2f8ff; --muted:#b9d2ee; --card:rgba(255,255,255,.07);
+  --border:rgba(124,231,255,.35); --danger:#ffb3b3; --ok:#8ff5c8;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:radial-gradient(900px 500px at 85% -10%,#144a7a 0%,transparent 60%),
+             linear-gradient(180deg,var(--navy) 0%,#06122b 100%);
+  color:var(--text); min-height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:18px 0 8px}
+.bolt{font-size:52px;line-height:1;color:var(--cyan);text-shadow:0 0 24px rgba(56,214,245,.65)}
+h1{margin:6px 0 2px;font-size:34px;letter-spacing:.5px}
+h1 .pl{color:var(--cyan2)}
+.sub{color:var(--muted);margin:0 0 4px;font-size:16px}
+.site{color:var(--cyan2);text-decoration:none;font-weight:600;direction:ltr;display:inline-block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 18px;margin-top:18px;backdrop-filter:blur(6px)}
+h2{margin:0 0 14px;font-size:21px;color:var(--cyan2)}
+label{display:block;font-weight:700;margin:16px 0 8px;font-size:15px}
+label:first-of-type{margin-top:0}
+.req{color:var(--cyan)}
+input[type=text],input[type=tel],textarea,select{
+  width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--border);
+  background:rgba(3,14,36,.65);color:var(--text);font-size:16px;font-family:inherit;
+}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+textarea{min-height:96px;resize:vertical}
+::placeholder{color:#7f9cc4}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{
+  border:1px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;
+  cursor:pointer;background:rgba(3,14,36,.45);font-weight:700;font-size:15px;user-select:none;
+  transition:border-color .15s,background .15s;
+}
+.service .ic{display:block;font-size:26px;margin-bottom:6px}
+.service[aria-checked=true]{background:rgba(56,214,245,.18);border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--border);border-radius:999px;padding:9px 16px;cursor:pointer;
+  background:rgba(3,14,36,.45);font-weight:600;font-size:14px;user-select:none;
+}
+.chip[aria-checked=true]{background:rgba(56,214,245,.2);border-color:var(--cyan)}
+.urgent{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;cursor:pointer}
+.urgent input{width:22px;height:22px;accent-color:#f5484d}
+.dest{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;padding:16px 12px;margin-top:14px;
+  font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;
+}
+.btn-wa{background:linear-gradient(135deg,#22c55e,#128c4a);color:#fff}
+.btn-wa:active{filter:brightness(.92)}
+.btn small{display:block;font-weight:600;font-size:13px;opacity:.92;margin-top:3px;direction:ltr}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-call{background:rgba(56,214,245,.14);color:var(--cyan2);border:1px solid var(--border);font-size:15px;padding:13px 8px}
+.err{display:none;color:var(--danger);font-weight:700;margin-top:14px;text-align:center}
+.hint{color:var(--muted);font-size:13px;text-align:center;margin-top:12px;line-height:1.7}
+#installBtn{display:none;background:linear-gradient(135deg,var(--cyan),#1b8fd6);color:#03263a}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:2}
+footer a{color:var(--cyan2)}
+@media (max-width:380px){.services{grid-template-columns:1fr 1fr}.dest,.calls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bolt" aria-hidden="true">⚡</div>
+    <h1><span class="pl">PowerLink</span> طلب خدمة</h1>
+    <p class="sub">إبراهيم حفظي — مشرف كهرباء LV 220/380 فولت، كاميرات وفايبر وشبكات</p>
+    <a class="site" href="https://powerlinkeg.github.io" target="_blank" rel="noopener">powerlinkeg.github.io</a>
+  </header>
+
+  <button id="installBtn" class="btn" type="button">📲 ثبّت التطبيق على موبايلك</button>
+
+  <main class="card">
+    <h2>اطلب خدمتك في دقيقة</h2>
+    <form id="reqForm" novalidate>
+      <label>نوع الخدمة <span class="req">*</span></label>
+      <div class="services" id="services" role="radiogroup" aria-label="نوع الخدمة"></div>
+
+      <label for="name">الاسم <span class="req">*</span></label>
+      <input id="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
+
+      <label for="phone">رقم الموبايل <span class="req">*</span></label>
+      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
+
+      <label for="area">المنطقة / العنوان <span class="req">*</span></label>
+      <input id="area" type="text" autocomplete="street-address" placeholder="مثال: حولي — الكويت / مدينة نصر — مصر">
+
+      <label for="details">تفاصيل الطلب</label>
+      <textarea id="details" placeholder="اكتب تفاصيل الشغل المطلوب…"></textarea>
+
+      <label>الموعد المناسب</label>
+      <div class="row" id="timings" role="radiogroup" aria-label="الموعد المناسب"></div>
+
+      <label class="urgent"><input type="checkbox" id="urgent"> 🚨 الموضوع عاجل</label>
+
+      <p class="err" id="err"></p>
+
+      <label>ابعت الطلب واتساب على:</label>
+      <div class="dest">
+        <button class="btn btn-wa" type="submit" data-dest="kw" style="margin-top:0">🇰🇼 واتساب الكويت<small>+965 6092 7191</small></button>
+        <button class="btn btn-wa" type="submit" data-dest="eg" style="margin-top:0">🇪🇬 واتساب مصر<small>+20 105 544 2442</small></button>
+      </div>
+      <p class="hint">هيتفتح واتساب ورسالتك جاهزة، دوس إرسال بس وطلبك يوصلنا على طول.</p>
+    </form>
+  </main>
+
+  <section class="card">
+    <h2>أو كلّمنا مباشرة</h2>
+    <div class="calls">
+      <a class="btn btn-call" href="tel:+96560927191">📞 الكويت<br><span dir="ltr">+965 6092 7191</span></a>
+      <a class="btn btn-call" href="tel:+201055442442">📞 مصر<br><span dir="ltr">+20 105 544 2442</span></a>
+    </div>
+  </section>
+
+  <footer>
+    PowerLink — كهرباء ⚡ كاميرات مراقبة 📹 فايبر وشبكات 🌐<br>
+    <a href="https://powerlinkeg.github.io" target="_blank" rel="noopener">زور موقعنا: powerlinkeg.github.io</a>
+  </footer>
+</div>
+
+<script>
+"use strict";
+var SERVICES = [
+  {id:"electrical", icon:"⚡", label:"كهرباء"},
+  {id:"cctv",       icon:"📹", label:"كاميرات مراقبة"},
+  {id:"fiber",      icon:"🌐", label:"فايبر أوبتك"},
+  {id:"network",    icon:"🔌", label:"شبكات وكابلنج"},
+  {id:"panels",     icon:"🗄️", label:"لوحات وكلاسيك كنترول"},
+  {id:"solar",      icon:"☀️", label:"طاقة شمسية"},
+  {id:"maintenance",icon:"🛠️", label:"صيانة وإشراف"}
+];
+var TIMINGS = ["في أقرب وقت","النهاردة","بكرة","موعد نتفق عليه"];
+var NUMBERS = {kw:"96560927191", eg:"201055442442"};
+var selectedService = null;
+var selectedTiming = TIMINGS[0];
+
+function buildChoices(containerId, items, getLabel, getIcon, onPick, initial) {
+  var box = document.getElementById(containerId);
+  items.forEach(function(item, i){
+    var el = document.createElement("div");
+    el.className = getIcon ? "service" : "chip";
+    el.setAttribute("role","radio");
+    el.setAttribute("tabindex","0");
+    el.setAttribute("aria-checked", item === initial ? "true" : "false");
+    el.innerHTML = (getIcon ? '<span class="ic" aria-hidden="true">'+getIcon(item)+"</span>" : "") + getLabel(item);
+    function pick(){
+      Array.prototype.forEach.call(box.children, function(c){ c.setAttribute("aria-checked","false"); });
+      el.setAttribute("aria-checked","true");
+      onPick(item);
+    }
+    el.addEventListener("click", pick);
+    el.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
+    box.appendChild(el);
+  });
+}
+buildChoices("services", SERVICES,
+  function(s){ return s.label; }, function(s){ return s.icon; },
+  function(s){ selectedService = s; }, null);
+buildChoices("timings", TIMINGS,
+  function(t){ return t; }, null,
+  function(t){ selectedTiming = t; }, TIMINGS[0]);
+
+function val(id){ return document.getElementById(id).value.trim(); }
+
+document.getElementById("reqForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var dest = (e.submitter && e.submitter.dataset && e.submitter.dataset.dest) || "kw";
+  var err = document.getElementById("err");
+  var name = val("name"), phone = val("phone"), area = val("area"), details = val("details");
+  var urgent = document.getElementById("urgent").checked;
+  var missing = [];
+  if(!selectedService) missing.push("نوع الخدمة");
+  if(!name) missing.push("الاسم");
+  if(!phone) missing.push("رقم الموبايل");
+  if(!area) missing.push("المنطقة");
+  if(missing.length){
+    err.textContent = "من فضلك كمّل: " + missing.join("، ");
+    err.style.display = "block";
+    err.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  err.style.display = "none";
+  var lines = [
+    "طلب خدمة جديد من تطبيق PowerLink ⚡",
+    "الخدمة: " + selectedService.label,
+    "الاسم: " + name,
+    "الموبايل: " + phone,
+    "المنطقة: " + area
+  ];
+  if(details) lines.push("التفاصيل: " + details);
+  lines.push("الموعد المناسب: " + selectedTiming);
+  if(urgent) lines.push("🚨 الموضوع عاجل");
+  var url = "https://wa.me/" + NUMBERS[dest] + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank", "noopener");
+});
+
+/* Install prompt (Android/Chrome) */
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("installBtn").style.display = "block";
+});
+document.getElementById("installBtn").addEventListener("click", function(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){
+    deferredPrompt = null;
+    document.getElementById("installBtn").style.display = "none";
+  });
+});
+window.addEventListener("appinstalled", function(){
+  document.getElementById("installBtn").style.display = "none";
+});
+
+/* Service worker */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){ /* offline support optional */ });
+  });
+}
+</script>
+</body>
+</html>
